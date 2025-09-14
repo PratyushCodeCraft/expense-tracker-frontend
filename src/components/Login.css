@@ -1,0 +1,216 @@
+/* Background */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card */
+.login-form {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  padding: 40px 30px;
+  border-radius: 16px;
+  width: 340px;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Title */
+.login-title {
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-align: center; /* ✅ Sirf title ko center align */
+}
+.login-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 10px auto 0 auto;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  border-radius: 2px;
+}
+
+/* Input Group */
+.input-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f1f1;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.input-group input:focus {
+  box-shadow: 0 0 10px #00eaff;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Error */
+.error {
+  color: #ff4d4d;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Register link */
+.register-link {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #fff;
+  text-align: center; /* ✅ Register link bhi center me */
+}
+.register-link a {
+  color: #ffd700;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.login-form {
+  display: block !important;
+}
+
+/* ///////////////////////// */
+
+/* === Subtle moving masked light (behind the form) ===
+   Applies a soft, animated radial light that moves left→right behind .login-form.
+   It uses a pseudo-element so it doesn't change your HTML.
+*/
+.login-form {
+  position: relative; /* make pseudo-element position relative to form */
+  overflow: hidden;   /* clip the light inside the card for masked feel */
+  z-index: 0;
+}
+
+/* the moving light */
+.login-form::before {
+  content: "";
+  position: absolute;
+  inset: -40% -40% -40% -40%; /* make it larger than card so blur edges look soft */
+  background: radial-gradient(40% 60% at 10% 50%, rgba(255,255,255,0.18), rgba(255,255,255,0.06) 25%, rgba(255,255,255,0) 40%),
+              radial-gradient(35% 50% at 90% 50%, rgba(255,200,120,0.12), rgba(255,120,180,0.06) 30%, rgba(255,120,180,0) 55%);
+  filter: blur(40px) saturate(120%);
+  mix-blend-mode: screen;     /* blends nicely with glass background */
+  opacity: 0.9;
+  pointer-events: none;       /* don't block clicks */
+  transform: translateX(-60%); /* start position (off to left) */
+  z-index: -1; /* behind form content */
+  animation: lightSweep 8s linear infinite;
+}
+
+/* optional subtle second layer (slower, different color) */
+.login-form::after {
+  content: "";
+  position: absolute;
+  inset: -60% -60% -60% -60%;
+  background: radial-gradient(30% 40% at 20% 30%, rgba(0,230,255,0.06), rgba(0,230,255,0) 35%);
+  filter: blur(60px) contrast(1.05);
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+  pointer-events: none;
+  transform: translateX(-40%);
+  z-index: -2;
+  animation: lightSweepAlt 14s ease-in-out infinite;
+}
+
+/* Keyframes for the main sweep */
+@keyframes lightSweep {
+  0%   { transform: translateX(-70%) rotate(-6deg) scale(1); }
+  50%  { transform: translateX(20%)  rotate(6deg)  scale(1.03); }
+  100% { transform: translateX(110%) rotate(-6deg)  scale(1); }
+}
+
+/* Slower, subtler movement for the second layer */
+@keyframes lightSweepAlt {
+  0%   { transform: translateX(-60%) rotate(0deg) scale(1); }
+  50%  { transform: translateX(0%)    rotate(2deg) scale(1.02); }
+  100% { transform: translateX(60%)   rotate(0deg) scale(1); }
+}
+
+/* Tweak for small screens so the effect doesn't look overpowering */
+@media (max-width: 480px) {
+  .login-form::before { filter: blur(30px); opacity: 0.85; }
+  .login-form::after  { filter: blur(40px); opacity: 0.45; }
+}
+
+/* /////////////////////////////// */
+
+/* 🌌 Aurora Animated Background */
+.login-container {
+  background: linear-gradient(-45deg, #6a11cb, #2575fc, #ee0979, #ff6a00);
+  background-size: 400% 400%;
+  animation: aurora 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes aurora {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ✨ Floating Particles */
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.15) 2px, transparent 3px);
+  background-size: 60px 60px;
+  animation: floatParticles 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatParticles {
+  0%   { transform: translateY(0) translateX(0); opacity: 0.7; }
+  50%  { transform: translateY(-20px) translateX(10px); opacity: 1; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.7; }
+}
+
+/* ✅ Ensure form is above background/particles */
+.login-form {
+  position: relative;
+  z-index: 1;
+}
